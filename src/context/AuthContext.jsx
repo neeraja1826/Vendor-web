@@ -6,7 +6,7 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
+  useState,z
 } from "react";
 
 import {
@@ -285,10 +285,12 @@ export function AuthProvider({ children }) {
       }
 
       if (error?.status === 401) {
-        clearSession();
-
+        setUser(null);
+        setVendor(null);
+        setMembership(null);
+        setAuthorization(null);
         setAuthError(
-          "Your session has expired. Please sign in again."
+          "Your session could not be verified. Try again, or sign out to log in again."
         );
       } else {
         /*
@@ -316,7 +318,6 @@ export function AuthProvider({ children }) {
     }
   }, [
     applySession,
-    clearSession,
     refreshProfileSafely,
   ]);
 

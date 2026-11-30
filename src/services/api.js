@@ -33,6 +33,8 @@ const ACCESS_TOKEN_KEY =
 const REFRESH_TOKEN_KEY =
   "aumveda_vendor_refresh_token";
 
+let refreshSessionPromise = null;
+
 
 /* ============================================================
    TOKEN HELPERS
@@ -100,6 +102,75 @@ export function clearAuthTokens() {
   localStorage.removeItem(REFRESH_TOKEN_KEY);
 }
 
+function refreshAuthSession() {
+  if (refreshSessionPromise) {
+    return refreshSessionPromise;
+  }
+
+  refreshSessionPromise = (async () => {
+    const refreshToken = getRefreshToken();
+
+    if (!refreshToken) {
+      throw Object.assign(
+        new Error("No refresh token is available."),
+        { status: 401 }
+      );
+    }
+
+    const response = await fetch(
+      `${API_BASE_URL}/auth/refresh`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          refresh_token: refreshToken,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      const error = new Error(
+        data?.detail ||
+          data?.message ||
+          "Unable to refresh your vendor session."
+      );
+      error.status = response.status;
+      throw error;
+    }
+
+    if (
+      typeof data?.access_token !== "string" ||
+      typeof data?.refresh_token !== "string"
+    ) {
+      throw new Error(
+        "The backend returned an incomplete refreshed session."
+      );
+    }
+
+    if (getRefreshToken() !== refreshToken) {
+      throw Object.assign(
+        new Error("The session changed while it was refreshing."),
+        { status: 401 }
+      );
+    }
+
+    saveAuthTokens(
+      data.access_token,
+      data.refresh_token
+    );
+
+    return data.access_token;
+  })().finally(() => {
+    refreshSessionPromise = null;
+  });
+
+  return refreshSessionPromise;
+}
+
 export function saveTokens(tokens) {
   saveAuthTokens(tokens);
 }
@@ -116,7 +187,8 @@ export function clearTokens() {
 async function request(
   path,
   options = {},
-  requiresAuth = true
+  requiresAuth = true,
+  allowAuthRetry = true
 ) {
   const headers = {
     ...(options.headers || {}),
@@ -140,8 +212,10 @@ async function request(
     delete headers["content-type"];
   }
 
+  let tokenUsed = null;
   if (requiresAuth) {
     const token = getAccessToken();
+    tokenUsed = token;
 
     if (token) {
       headers.Authorization = `Bearer ${token}`;
@@ -204,6 +278,54 @@ async function request(
 
     error.status = response.status;
     error.data = data;
+
+    if (
+      requiresAuth &&
+      response.status === 401 &&
+      allowAuthRetry
+    ) {
+      const currentToken = getAccessToken();
+
+      if (currentToken && currentToken !== tokenUsed) {
+        return request(
+          path,
+          options,
+          requiresAuth,
+          false
+        );
+      }
+
+      if (!getRefreshToken()) {
+        throw error;
+      }
+
+      try {
+        await refreshAuthSession();
+      } catch (refreshError) {
+        if (refreshError?.status === 401) {
+          const latestToken = getAccessToken();
+          if (latestToken && latestToken !== tokenUsed) {
+            return request(
+              path,
+              options,
+              requiresAuth,
+              false
+            );
+          }
+
+          throw error;
+        }
+
+        throw refreshError;
+      }
+
+      return request(
+        path,
+        options,
+        requiresAuth,
+        false
+      );
+    }
 
     throw error;
   }

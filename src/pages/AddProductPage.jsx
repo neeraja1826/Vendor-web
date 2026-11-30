@@ -764,9 +764,9 @@ export default function AddProductPage() {
             type="button"
             className="ap-back-link"
             onClick={() => navigate("/products")}
+            aria-label="Back to products"
           >
             <ArrowLeft size={17} />
-            Back to Products
           </button>
 
           <span className="ap-eyebrow">
@@ -1428,8 +1428,9 @@ export default function AddProductPage() {
               className="ap-cancel"
               disabled={submitting}
               onClick={() => navigate("/products")}
+              aria-label="Back to catalogue"
             >
-              Back to Catalogue
+              <ArrowLeft size={17} />
             </button>
           </section>
 

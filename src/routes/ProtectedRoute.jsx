@@ -7,7 +7,6 @@ import {
 
 import {
   AlertCircle,
-  LoaderCircle,
   LockKeyhole,
   LogOut,
   RefreshCw,
@@ -17,6 +16,8 @@ import {
 import {
   useAuth,
 } from "../context/AuthContext";
+
+import LoadingScreen from "../components/common/LoadingScreen";
 
 function AccessMessage({
   icon: Icon,
@@ -164,27 +165,7 @@ export default function ProtectedRoute() {
   ========================================================== */
 
   if (loading) {
-    return (
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: "100vh",
-          gap: "12px",
-          color: "#28553b",
-        }}
-      >
-        <LoaderCircle
-          size={25}
-          className="avbp-spin"
-        />
-
-        <span>
-          Verifying vendor access...
-        </span>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   /* ==========================================================

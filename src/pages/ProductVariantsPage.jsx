@@ -1195,9 +1195,9 @@ export default function ProductVariantsPage() {
             type="button"
             className="avv-back-link"
             onClick={() => navigate("/products")}
+            aria-label="Back to products"
           >
             <ArrowLeft size={17} />
-            Back to Products
           </button>
 
           <span className="avv-eyebrow">
@@ -1397,9 +1397,9 @@ export default function ProductVariantsPage() {
           type="button"
           className="avv-button avv-button-light"
           onClick={() => navigate("/products")}
+          aria-label="Back to catalogue"
         >
           <ArrowLeft size={17} />
-          Back to Catalogue
         </button>
 
         <button

@@ -670,9 +670,9 @@ export default function ProductImagesPage() {
                 `/products/${productId}/variants`
               )
             }
+            aria-label="Back to variants"
           >
             <ArrowLeft size={17} />
-            Back to Variants
           </button>
 
           <span className="api-eyebrow">
@@ -1076,11 +1076,20 @@ export default function ProductImagesPage() {
                 className="api-button api-button--light"
                 disabled={isBusy}
                 onClick={() => navigate("/products")}
+                aria-label={
+                  productStatus === "draft"
+                    ? "Save as draft"
+                    : "Back to products"
+                }
               >
-                <Save size={17} />
-                {productStatus === "draft"
-                  ? "Save as Draft"
-                  : "Back to Products"}
+                {productStatus === "draft" ? (
+                  <>
+                    <Save size={17} />
+                    Save as Draft
+                  </>
+                ) : (
+                  <ArrowLeft size={17} />
+                )}
               </button>
 
               <button
@@ -1112,9 +1121,9 @@ export default function ProductImagesPage() {
                     `/products/${productId}/variants`
                   )
                 }
+                aria-label="Back to variants"
               >
                 <ArrowLeft size={17} />
-                Variants
               </button>
 
               <button

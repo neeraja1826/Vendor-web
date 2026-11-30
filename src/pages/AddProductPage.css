@@ -80,11 +80,14 @@
 .ap-back-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 
   gap: 8px;
 
   margin-bottom: 22px;
   padding: 0;
+  min-width: 40px;
+  min-height: 40px;
 
   border: none;
   background: transparent;
