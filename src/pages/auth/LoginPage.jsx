@@ -391,7 +391,7 @@ export default function LoginPage() {
             >
               <div className="av6-field">
                 <label htmlFor="av6-email">
-                  Email address
+                  Email address *
                 </label>
 
                 <div className="av6-input-wrap">
@@ -418,7 +418,7 @@ export default function LoginPage() {
 
               <div className="av6-field">
                 <label htmlFor="av6-password">
-                  Password
+                  Password *
                 </label>
 
                 <div className="av6-input-wrap">

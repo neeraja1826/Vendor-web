@@ -1,0 +1,73 @@
+@import "./PayoutsPage.css";
+
+.avpay-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #edf0ec;
+  background: #fafcf9;
+}
+
+.avpay-detail-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.avpay-detail-meta-item > span {
+  color: #8b9a8e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.avpay-detail-meta-item > strong {
+  color: var(--avpay-green);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.avpay-detail-meta-item .avpay-badge {
+  width: fit-content;
+}
+
+.avpay-detail-table th.avpay-num,
+.avpay-detail-table td.avpay-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.avpay-detail-table th.avpay-center,
+.avpay-detail-table td.avpay-center {
+  text-align: center;
+}
+
+.avpay-detail-table td {
+  white-space: nowrap;
+}
+
+.avpay-detail-product {
+  min-width: 170px;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+}
+
+.avpay-detail-footer-totals {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.avpay-detail-footer-totals strong {
+  color: var(--avpay-green);
+}
+
+.avpay-detail-page .avpay-information {
+  margin-top: 20px;
+  margin-bottom: 0;
+}

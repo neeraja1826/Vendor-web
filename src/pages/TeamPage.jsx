@@ -1189,7 +1189,7 @@ function DeleteEmployeeModal({
               color: "#173e32",
             }}
           >
-            Type DELETE to confirm
+            Type DELETE to confirm *
 
             <input
               type="text"

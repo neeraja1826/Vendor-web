@@ -576,7 +576,7 @@ function ActionForm({
         <>
           <div className="returns-form-grid">
             <CalendarDatePicker
-              label="Pickup Date & Time"
+              label="Pickup Date & Time *"
               value={pickupDate}
               onChange={(value) => {
                 setPickupDate(value);
@@ -588,7 +588,7 @@ function ActionForm({
             />
 
             <label>
-              Courier Name
+              Courier Name *
 
               <input
                 type="text"
@@ -626,7 +626,7 @@ function ActionForm({
 
             {awbSource === "manual" && (
               <label>
-                AWB Number
+                AWB Number *
 
                 <input
                   type="text"

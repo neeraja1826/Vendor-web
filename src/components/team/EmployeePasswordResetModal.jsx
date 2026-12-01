@@ -251,7 +251,7 @@ export default function EmployeePasswordResetModal({
                 htmlFor="aumveda-new-employee-password"
                 style={labelStyle}
               >
-                New Password
+                New Password *
               </label>
 
               <div
@@ -307,7 +307,7 @@ export default function EmployeePasswordResetModal({
                 htmlFor="aumveda-confirm-employee-password"
                 style={labelStyle}
               >
-                Confirm New Password
+                Confirm New Password *
               </label>
 
               <div

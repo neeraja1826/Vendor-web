@@ -1883,7 +1883,7 @@ export default function TeamAccessPanel({
             {/* EMPLOYEE FULL NAME */}
 
             <label>
-              Employee Full Name
+              Employee Full Name *
 
               <input
                 type="text"
@@ -1908,7 +1908,7 @@ export default function TeamAccessPanel({
             {/* EMPLOYEE EMAIL */}
 
             <label>
-              Employee Email
+              Employee Email *
 
               <input
                 type="email"
@@ -1931,7 +1931,7 @@ export default function TeamAccessPanel({
             {/* EMPLOYEE PASSWORD */}
 
             <label>
-              Employee Password
+              Employee Password *
 
               <span
                 style={{
@@ -1992,7 +1992,7 @@ export default function TeamAccessPanel({
             {/* CONFIRM PASSWORD */}
 
             <label>
-              Confirm Password
+              Confirm Password *
 
               <span
                 style={{
@@ -2061,7 +2061,7 @@ export default function TeamAccessPanel({
             {/* ASSIGN CUSTOM ROLES */}
 
             <div className="ata-section-title">
-              Assign Custom Roles
+              Assign Custom Roles *
 
               <small>
                 Select one or more active roles.
@@ -2156,7 +2156,7 @@ export default function TeamAccessPanel({
             onSubmit={submitRole}
           >
             <label>
-              Role Name
+              Role Name *
 
               <input
                 type="text"
@@ -2204,7 +2204,7 @@ export default function TeamAccessPanel({
             </label>
 
             <div className="ata-section-title">
-              Allowed Permissions
+              Allowed Permissions *
 
               <small>
                 Operational permissions and
@@ -2304,7 +2304,7 @@ export default function TeamAccessPanel({
             </p>
 
             <label>
-              Team Member
+              Team Member *
 
               <span className="ata-select">
                 <select
@@ -2342,7 +2342,7 @@ export default function TeamAccessPanel({
             </label>
 
             <div className="ata-section-title">
-              Select Active Roles
+              Select Active Roles *
             </div>
 
             <RoleSelector
@@ -2413,7 +2413,7 @@ export default function TeamAccessPanel({
               </p>
 
               <label>
-                Full Name
+                Full Name *
 
                 <input
                   type="text"
@@ -2431,7 +2431,7 @@ export default function TeamAccessPanel({
               </label>
 
               <label>
-                Email
+                Email *
 
                 <input
                   type="email"
@@ -2447,7 +2447,7 @@ export default function TeamAccessPanel({
               </label>
 
               <div className="ata-section-title">
-                Assign Active Roles
+                Assign Active Roles *
               </div>
 
               <RoleSelector

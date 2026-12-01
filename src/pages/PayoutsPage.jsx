@@ -5,7 +5,6 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 
@@ -27,7 +26,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { vendorApi } from "../services/api";
 
 
@@ -35,6 +34,8 @@ const EMPTY_SUMMARY = {
   total_payouts: 0,
   pending_payouts: 0,
   pending_amount: 0,
+  unpaid_payouts: 0,
+  unpaid_amount: 0,
   processing_payouts: 0,
   processing_amount: 0,
   paid_payouts: 0,
@@ -45,6 +46,7 @@ const EMPTY_SUMMARY = {
 
 const STATUSES = [
   { value: "all", label: "All statuses" },
+  { value: "unpaid", label: "Unpaid" },
   { value: "pending", label: "Pending" },
   { value: "processing", label: "Processing" },
   { value: "paid", label: "Paid" },
@@ -96,6 +98,7 @@ function statusLabel(value) {
 
   return {
     pending: "Pending",
+    unpaid: "Unpaid",
     processing: "Processing",
     paid: "Paid",
     failed: "Failed",
@@ -134,6 +137,8 @@ function normalizeSummary(response) {
     total_payouts: number(value.total_payouts),
     pending_payouts: number(value.pending_payouts),
     pending_amount: number(value.pending_amount),
+    unpaid_payouts: number(value.unpaid_payouts),
+    unpaid_amount: number(value.unpaid_amount),
     processing_payouts: number(
       value.processing_payouts
     ),
@@ -145,21 +150,6 @@ function normalizeSummary(response) {
     failed_payouts: number(value.failed_payouts),
     failed_amount: number(value.failed_amount),
   };
-}
-
-
-function normalizeDetail(response) {
-  const value =
-    response?.data?.payout ||
-    response?.payout ||
-    response?.data ||
-    response;
-
-  return value &&
-    typeof value === "object" &&
-    !Array.isArray(value)
-    ? value
-    : null;
 }
 
 
@@ -226,189 +216,8 @@ function PayoutMetric({
 }
 
 
-function DetailRow({ label, value, code = false }) {
-  return (
-    <div className="avpay-detail-row">
-      <span>{label}</span>
-
-      <strong
-        className={
-          code ? "avpay-monospace" : ""
-        }
-      >
-        {value}
-      </strong>
-    </div>
-  );
-}
-
-
-function PayoutModal({
-  payout,
-  loading,
-  error,
-  onClose,
-}) {
-  useEffect(() => {
-    function onEscape(event) {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    }
-
-    document.addEventListener(
-      "keydown",
-      onEscape
-    );
-
-    return () => {
-      document.removeEventListener(
-        "keydown",
-        onEscape
-      );
-    };
-  }, [onClose]);
-
-
-  return (
-    <div
-      className="avpay-modal-backdrop"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
-      }}
-    >
-      <section
-        className="avpay-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="avpay-dialog-title"
-      >
-        <header className="avpay-modal-header">
-          <div>
-            <span className="avpay-eyebrow">
-              PAYMENT DETAILS
-            </span>
-
-            <h2 id="avpay-dialog-title">
-              Vendor Payout
-            </h2>
-
-            <p>
-              Transfer information recorded by
-              the platform.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            className="avpay-modal-close"
-            onClick={onClose}
-            aria-label="Close payout details"
-          >
-            <X size={20} />
-          </button>
-        </header>
-
-        {loading ? (
-          <div className="avpay-modal-state">
-            <LoaderCircle
-              className="avpay-spin"
-              size={30}
-            />
-
-            <p>Loading payout details...</p>
-          </div>
-        ) : error ? (
-          <div className="avpay-modal-state">
-            <AlertCircle size={28} />
-
-            <p>{error}</p>
-          </div>
-        ) : !payout ? (
-          <div className="avpay-modal-state">
-            <p>No payout information available.</p>
-          </div>
-        ) : (
-          <div className="avpay-modal-body">
-            <div className="avpay-detail-hero">
-              <span>VENDOR PAYOUT AMOUNT</span>
-
-              <strong>
-                {currency(payout.amount)}
-              </strong>
-
-              <PayoutBadge status={payout.status} />
-            </div>
-
-            <div className="avpay-detail-card">
-              <h3>Transfer Information</h3>
-
-              <DetailRow
-                label="Payout ID"
-                value={payout.id || "—"}
-                code
-              />
-
-              <DetailRow
-                label="Payment Reference"
-                value={
-                  payout.payment_reference ||
-                  "Not assigned"
-                }
-                code
-              />
-
-              <DetailRow
-                label="Transfer Status"
-                value={statusLabel(payout.status)}
-              />
-
-              <DetailRow
-                label="Record Created"
-                value={formatDate(
-                  payout.created_at,
-                  true
-                )}
-              />
-
-              <DetailRow
-                label="Last Updated"
-                value={formatDate(
-                  payout.updated_at,
-                  true
-                )}
-              />
-
-              <DetailRow
-                label="Processed At"
-                value={formatDate(
-                  payout.processed_at,
-                  true
-                )}
-              />
-            </div>
-
-            <div className="avpay-detail-note">
-              <Info size={17} />
-
-              <p>
-                This record reflects the payout
-                status stored by AUMVEDA. A Paid
-                status indicates that the platform
-                recorded the transfer as completed.
-              </p>
-            </div>
-          </div>
-        )}
-      </section>
-    </div>
-  );
-}
-
-
 export default function PayoutsPage() {
+  const navigate = useNavigate();
   const [payouts, setPayouts] = useState([]);
   const [summary, setSummary] = useState(
     EMPTY_SUMMARY
@@ -423,18 +232,6 @@ export default function PayoutsPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] =
     useState("all");
-
-  const [selectedPayout, setSelectedPayout] =
-    useState(null);
-
-  const [modalOpen, setModalOpen] = useState(false);
-  const [detailLoading, setDetailLoading] =
-    useState(false);
-
-  const [detailError, setDetailError] =
-    useState("");
-
-  const requestRef = useRef(0);
 
 
   const loadPayouts = useCallback(
@@ -522,55 +319,10 @@ export default function PayoutsPage() {
   );
 
 
-  async function openPayout(payout) {
-    const currentRequest = ++requestRef.current;
-
-    setSelectedPayout(null);
-    setDetailError("");
-    setDetailLoading(true);
-    setModalOpen(true);
-
-    try {
-      const response = await vendorApi.getPayout(
-        payout.id
-      );
-
-      if (currentRequest !== requestRef.current) {
-        return;
-      }
-
-      const result = normalizeDetail(response);
-
-      if (!result) {
-        throw new Error(
-          "Payout information was not returned."
-        );
-      }
-
-      setSelectedPayout(result);
-    } catch (err) {
-      if (currentRequest === requestRef.current) {
-        setDetailError(
-          err?.message ||
-          "Unable to load payout details."
-        );
-      }
-    } finally {
-      if (currentRequest === requestRef.current) {
-        setDetailLoading(false);
-      }
-    }
+  function openPayout(payout) {
+    if (!payout?.id) return;
+    navigate(`/payouts/${encodeURIComponent(payout.id)}`);
   }
-
-
-  const closeModal = useCallback(() => {
-    requestRef.current += 1;
-
-    setModalOpen(false);
-    setSelectedPayout(null);
-    setDetailLoading(false);
-    setDetailError("");
-  }, []);
 
 
   function changeStatusFilter(value) {
@@ -728,6 +480,18 @@ export default function PayoutsPage() {
 
 
         <div className="avpay-metrics-grid">
+          <PayoutMetric
+            title="Unpaid Bills"
+            amount={summary.unpaid_amount}
+            count={summary.unpaid_payouts}
+            icon={Clock3}
+            tone="unpaid"
+            active={statusFilter === "unpaid"}
+            onClick={() =>
+              changeStatusFilter("unpaid")
+            }
+          />
+
           <PayoutMetric
             title="Pending"
             amount={summary.pending_amount}
@@ -978,19 +742,6 @@ export default function PayoutsPage() {
           </span>
         </footer>
       </section>
-
-
-      {/* MODAL */}
-
-      {modalOpen && (
-        <PayoutModal
-          payout={selectedPayout}
-          loading={detailLoading}
-          error={detailError}
-          onClose={closeModal}
-        />
-      )}
-
     </div>
   );
 }

@@ -184,7 +184,7 @@
 
 .avpay-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -234,7 +234,8 @@
   color: #30754d;
 }
 
-.avpay-metric--pending .avpay-metric-icon {
+.avpay-metric--pending .avpay-metric-icon,
+.avpay-metric--unpaid .avpay-metric-icon {
   color: #99702a;
   background: #fff3df;
 }
@@ -462,7 +463,8 @@
   white-space: nowrap;
 }
 
-.avpay-badge--pending {
+.avpay-badge--pending,
+.avpay-badge--unpaid {
   color: #9a722b;
   background: #fff3de;
 }
@@ -730,6 +732,10 @@
 
   .avpay-summary-grid {
     grid-template-columns: 1fr;
+  }
+
+  .avpay-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

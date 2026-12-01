@@ -288,7 +288,7 @@ function ProductRevisionEditor({ product, onClose }) {
   const [message, setMessage] = useState("");
 
   const fields = [
-    ["name", "Product Name"],
+    ["name", "Product Name *"],
     ["short_description", "Short Description"],
     ["description", "Description"],
     ["ingredients", "Ingredients"],

@@ -619,7 +619,7 @@ function AWBForm({
               Courier Name
               {mode === "automatic"
                 ? " (Optional)"
-                : ""}
+                : " *"}
 
               <input
                 value={courier}
@@ -636,7 +636,7 @@ function AWBForm({
 
             {mode === "manual" ? (
               <label>
-                Courier AWB Number
+                Courier AWB Number *
 
                 <input
                   value={awb}
@@ -953,7 +953,7 @@ function ShipmentDetails({
           </p>
 
           <label>
-            Courier Name
+            Courier Name *
 
             <input
               value={courier}

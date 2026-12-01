@@ -30,6 +30,7 @@ const ShippingPage = lazy(() => import("./pages/ShippingPage"));
 const ReturnsPage = lazy(() => import("./pages/ReturnsPage"));
 const EarningsPage = lazy(() => import("./pages/EarningsPage"));
 const PayoutsPage = lazy(() => import("./pages/PayoutsPage"));
+const PayoutDetailPage = lazy(() => import("./pages/PayoutDetailPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
@@ -293,6 +294,10 @@ export default function App() {
             <Route
               path="/payouts"
               element={<PayoutsPage />}
+            />
+            <Route
+              path="/payouts/:payoutId"
+              element={<PayoutDetailPage />}
             />
           </Route>
 
