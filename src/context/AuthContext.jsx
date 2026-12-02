@@ -285,13 +285,8 @@ export function AuthProvider({ children }) {
       }
 
       if (error?.status === 401) {
-        setUser(null);
-        setVendor(null);
-        setMembership(null);
-        setAuthorization(null);
-        setAuthError(
-          "Your session could not be verified. Try again, or sign out to log in again."
-        );
+        clearSession();
+        setAuthError("");
       } else {
         /*
          * Keep the saved token on temporary failures.
@@ -318,6 +313,7 @@ export function AuthProvider({ children }) {
     }
   }, [
     applySession,
+    clearSession,
     refreshProfileSafely,
   ]);
 

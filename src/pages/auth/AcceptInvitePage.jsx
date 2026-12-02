@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 
 import {
   LockKeyhole,
-  MailCheck,
 } from "lucide-react";
 
 
@@ -37,14 +36,16 @@ export default function AcceptInvitePage() {
             width: "60px",
             height: "60px",
             borderRadius: "18px",
-            background: "#edf6ed",
-            color: "#277b41",
-            display: "grid",
-            placeItems: "center",
+            background: "#FEF3ED",
+            overflow: "hidden",
             margin: "0 auto 20px",
           }}
         >
-          <MailCheck size={28} />
+          <img
+            src="/aumveda-auth-logo.jpg"
+            alt="AUMVEDA"
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
         </div>
 
         <h1

@@ -116,16 +116,17 @@
   flex: 0 0 59px;
   width: 59px;
   height: 59px;
-  padding: 5px;
+  padding: 0;
+  overflow: hidden;
   border-radius: 14px;
-  background: #faf9f1;
+  background: #FEF3ED;
   box-shadow: 0 7px 25px rgba(0,0,0,.15);
 }
 
 .av6-brand-logo > * {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .av6-brand strong {
@@ -674,9 +675,25 @@
   flex: 0 0 48px;
   width: 48px;
   height: 48px;
+  overflow: hidden;
   border-radius: 13px;
-  background: #eef5e9;
-  color: #528c60;
+  border: 1px solid #e4e9e1;
+  background: #FEF3ED;
+}
+
+.av6-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.av6-mobile-brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 /* ============================================================
@@ -1011,9 +1028,16 @@ input.av6-input-control:active {
   place-items: center;
   width: 60px;
   height: 60px;
+  overflow: hidden;
   border-radius: 16px;
-  background: #153f2f;
-  color: #e4cf93;
+  background: #FEF3ED;
+}
+
+.av6-loading-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .av6-loading h2 {

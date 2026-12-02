@@ -24,7 +24,6 @@ import {
 
 import { useAuth } from "../../context/AuthContext";
 import { useBranding } from "../../context/BrandingContext";
-import AumvedaLogo from "../../components/common/AumvedaLogo";
 
 import "./LoginPage.css";
 
@@ -241,7 +240,7 @@ export default function LoginPage() {
     return (
       <main className="av6-loading">
         <span className="av6-loading-logo">
-          <Leaf size={28} />
+          <img src="/aumveda-auth-logo.jpg" alt="AUMVEDA" />
         </span>
         <LoaderCircle className="av6-spin" size={28} />
         <h2>Welcome to {siteName}</h2>
@@ -261,7 +260,7 @@ export default function LoginPage() {
         <header className="av6-brand-header">
           <div className="av6-brand">
             <div className="av6-brand-logo">
-              <AumvedaLogo />
+              <img src="/aumveda-auth-logo.jpg" alt={siteName} />
             </div>
 
             <div>
@@ -312,7 +311,11 @@ export default function LoginPage() {
       <section className="av6-access">
         <header className="av6-access-header">
           <div className="av6-mobile-brand">
-            <AumvedaLogo />
+            <img
+              className="av6-mobile-brand-logo"
+              src="/aumveda-auth-logo.jpg"
+              alt={siteName}
+            />
             <strong>{siteName}</strong>
           </div>
 
@@ -353,7 +356,7 @@ export default function LoginPage() {
               </div>
 
               <div className="av6-card-icon">
-                <Leaf size={24} strokeWidth={1.7} />
+                <img src="/aumveda-auth-logo.jpg" alt={siteName} />
               </div>
             </div>
 

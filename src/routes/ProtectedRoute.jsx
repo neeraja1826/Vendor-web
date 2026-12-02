@@ -6,7 +6,6 @@ import {
 } from "react-router-dom";
 
 import {
-  AlertCircle,
   LockKeyhole,
   LogOut,
   RefreshCw,
@@ -144,7 +143,6 @@ export default function ProtectedRoute() {
     vendor,
     membership,
     loading,
-    authError,
     approved,
     membershipActive,
     permissionsReady,
@@ -166,22 +164,6 @@ export default function ProtectedRoute() {
 
   if (loading) {
     return <LoadingScreen />;
-  }
-
-  /* ==========================================================
-     SESSION VERIFICATION ERROR
-  ========================================================== */
-
-  if (authError && !user) {
-    return (
-      <AccessMessage
-        icon={AlertCircle}
-        title="Unable to Verify Your Session"
-        description={authError}
-        onRetry={refreshUser}
-        onLogout={handleLogout}
-      />
-    );
   }
 
   /* ==========================================================
