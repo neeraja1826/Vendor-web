@@ -1372,7 +1372,7 @@ export default function NotificationsPage() {
                 <Activity size={34} />
               </div>
               <h3>No activity recorded</h3>
-              <p>Product, inventory and order activity will appear here.</p>
+              <p>Vendor and team activity will appear here.</p>
             </div>
           ) : (
             <div className="avn-notification-list">
