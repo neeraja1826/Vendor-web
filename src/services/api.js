@@ -890,6 +890,18 @@ export const vendorApi = {
       }
     ),
 
+  getActivity: (params = {}) => {
+    const query = new URLSearchParams({
+      limit: String(params.limit ?? 50),
+      offset: String(params.offset ?? 0),
+    });
+
+    return request(
+      `/vendor/activity?${query.toString()}`,
+      { method: "GET" }
+    );
+  },
+
   getOrdersSummary: () =>
     request(
       "/vendor/orders/summary",

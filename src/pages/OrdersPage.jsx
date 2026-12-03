@@ -1296,6 +1296,53 @@ function OrderDetailsModal({
                   ))}
                 </div>
               </section>
+
+              <section className="avo-fulfillment">
+                <header className="avo-section-header">
+                  <div>
+                    <span className="avo-eyebrow">
+                      ORDER STATUS
+                    </span>
+                    <h2>Status History</h2>
+                  </div>
+                  <span className="avo-results">
+                    {(order.status_history || []).length} updates
+                  </span>
+                </header>
+                {(order.status_history || []).length ? (
+                  <div className="avo-items-list">
+                    {order.status_history.map((event) => (
+                      <article
+                        className="avo-detail-card"
+                        key={event.id}
+                      >
+                        <strong>
+                          {words(event.previous_status || "created")}
+                          {" → "}
+                          {words(event.status)}
+                        </strong>
+                        <p>
+                          {event.actor?.name || "Unknown user"}
+                          {event.actor?.role
+                            ? ` · ${words(event.actor.role)}`
+                            : ""}
+                        </p>
+                        {event.vendor?.name && (
+                          <p>Business: {event.vendor.name}</p>
+                        )}
+                        {event.entity_name && (
+                          <p>Item: {event.entity_name}</p>
+                        )}
+                        <small>{dateText(event.created_at)}</small>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="avo-modal-state">
+                    No status changes have been recorded.
+                  </div>
+                )}
+              </section>
             </>
           )}
         </div>

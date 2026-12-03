@@ -9,6 +9,7 @@ import {
 import {
   Bell,
   BellOff,
+  Activity,
   CheckCheck,
   Check,
   RefreshCw,
@@ -31,6 +32,7 @@ import { useAuth } from "../context/AuthContext";
 import notificationApi, {
   NOTIFICATION_CHANGE_EVENT,
 } from "../services/notificationApi";
+import { vendorApi } from "../services/api";
 
 // ============================================================
 // CONFIGURATION
@@ -179,6 +181,20 @@ function formatDate(value) {
   }).format(date);
 }
 
+function formatActivityValue(value) {
+  if (!value || typeof value !== "object") return "";
+
+  if (value.status !== undefined && Object.keys(value).length === 1) {
+    return String(value.status).replaceAll("_", " ");
+  }
+
+  return Object.entries(value)
+    .map(([key, item]) =>
+      `${key.replaceAll("_", " ")}: ${String(item)}`
+    )
+    .join(" · ");
+}
+
 // ============================================================
 // NOTIFICATION CARD
 // ============================================================
@@ -323,6 +339,16 @@ export default function NotificationsPage() {
 
   const [notifications, setNotifications] =
     useState([]);
+  const [activeView, setActiveView] =
+    useState("notifications");
+  const [activityItems, setActivityItems] =
+    useState([]);
+  const [activityTotal, setActivityTotal] =
+    useState(0);
+  const [activityLoading, setActivityLoading] =
+    useState(false);
+  const [activityError, setActivityError] =
+    useState("");
 
   const [readStatus, setReadStatus] =
     useState("all");
@@ -366,6 +392,39 @@ export default function NotificationsPage() {
   const busy = Boolean(
     busyId || markingAll
   );
+  const canSeeActivity = [
+    "orders",
+    "products",
+    "inventory",
+    "shipping",
+  ].some((page) => canAccess(page));
+
+  const loadActivity = useCallback(async () => {
+    if (!canSeeActivity || !userId || !permissionsReady) return;
+
+    setActivityLoading(true);
+    setActivityError("");
+
+    try {
+      const response = await vendorApi.getActivity({
+        limit: 50,
+        offset: 0,
+      });
+      const result = response?.data ?? response;
+      setActivityItems(result?.items || []);
+      setActivityTotal(result?.total || 0);
+    } catch (requestError) {
+      setActivityError(
+        requestError?.message || "Unable to load activity."
+      );
+    } finally {
+      setActivityLoading(false);
+    }
+  }, [
+    canSeeActivity,
+    userId,
+    permissionsReady,
+  ]);
 
   // ==========================================================
   // AVAILABLE CATEGORIES
@@ -386,10 +445,15 @@ export default function NotificationsPage() {
   // ==========================================================
 
   const refreshNotifications = useCallback(() => {
+    if (activeView === "activity") {
+      loadActivity();
+      return;
+    }
+
     setRefreshKey(
       (previous) => previous + 1
     );
-  }, []);
+  }, [activeView, loadActivity]);
 
   // ==========================================================
   // RESET ACCOUNT DATA
@@ -924,7 +988,11 @@ export default function NotificationsPage() {
 
           <div>
 
-            <h1>Notifications</h1>
+            <h1>
+              {activeView === "activity"
+                ? "Activity History"
+                : "Notifications"}
+            </h1>
 
             <p>
               Stay updated with your business
@@ -940,7 +1008,11 @@ export default function NotificationsPage() {
           <button
             type="button"
             className="avn-refresh-button"
-            disabled={loading || busy}
+            disabled={
+              (activeView === "activity"
+                ? activityLoading
+                : loading) || busy
+            }
             onClick={refreshNotifications}
           >
 
@@ -955,7 +1027,7 @@ export default function NotificationsPage() {
 
           </button>
 
-          <button
+          {activeView === "notifications" && <button
             type="button"
             className="avn-mark-all-button"
             disabled={
@@ -973,15 +1045,44 @@ export default function NotificationsPage() {
               ? "Updating..."
               : "Mark all as read"}
 
-          </button>
+          </button>}
 
         </div>
 
       </header>
 
+      <div className="avn-toolbar">
+        <div className="avn-tabs" role="group" aria-label="Activity view">
+          <button
+            type="button"
+            className={`avn-tab${activeView === "notifications" ? " active" : ""}`}
+            aria-pressed={activeView === "notifications"}
+            onClick={() => setActiveView("notifications")}
+          >
+            Notifications
+          </button>
+          {canSeeActivity && (
+            <button
+              type="button"
+              className={`avn-tab${activeView === "activity" ? " active" : ""}`}
+              aria-pressed={activeView === "activity"}
+              onClick={() => {
+                setActiveView("activity");
+                loadActivity();
+              }}
+            >
+              Activity
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* SUMMARY */}
 
-      <div className="avn-summary">
+      <div
+        className="avn-summary"
+        style={{ display: activeView === "notifications" ? undefined : "none" }}
+      >
 
         <div className="avn-summary-icon">
           <Bell size={22} />
@@ -1039,7 +1140,10 @@ export default function NotificationsPage() {
 
       {/* NOTIFICATION PANEL */}
 
-      <div className="avn-list-panel">
+      <div
+        className="avn-list-panel"
+        style={{ display: activeView === "notifications" ? undefined : "none" }}
+      >
 
         <div className="avn-toolbar">
 
@@ -1247,6 +1351,83 @@ export default function NotificationsPage() {
         )}
 
       </div>
+
+      {activeView === "activity" && (
+        <div className="avn-list-panel">
+          <div className="avn-toolbar">
+            <strong>Recent Activity</strong>
+            <span>{activityTotal} records</span>
+          </div>
+          {activityLoading ? (
+            <div className="avn-state">Loading activity...</div>
+          ) : activityError ? (
+            <div className="avn-state avn-error-state">
+              <AlertCircle size={34} />
+              <h3>Unable to load activity</h3>
+              <p>{activityError}</p>
+            </div>
+          ) : activityItems.length === 0 ? (
+            <div className="avn-state">
+              <div className="avn-empty-icon">
+                <Activity size={34} />
+              </div>
+              <h3>No activity recorded</h3>
+              <p>Product, inventory and order activity will appear here.</p>
+            </div>
+          ) : (
+            <div className="avn-notification-list">
+              {activityItems.map((item) => {
+                const oldValue = formatActivityValue(item.old_value);
+                const newValue = formatActivityValue(item.new_value);
+                const vendorNames = (item.vendors || [])
+                  .map((vendor) => vendor.name)
+                  .filter(Boolean);
+                const vendorName = vendorNames.join(", ")
+                  || item.vendor?.name;
+                const title = (item.activity_type || "activity")
+                  .replaceAll("_", " ")
+                  .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+                return (
+                  <article
+                    className="avn-notification-card"
+                    key={item.id}
+                  >
+                    <div className="avn-notification-icon blue">
+                      <Activity size={21} />
+                    </div>
+                    <div className="avn-notification-content">
+                      <div className="avn-notification-meta">
+                        <span className="avn-type-badge blue">
+                          {title}
+                        </span>
+                      </div>
+                      <h3>{item.entity_name || item.entity_type || "Record"}</h3>
+                      <p>
+                        {item.actor?.name || "Unknown user"}
+                        {item.actor?.role ? ` · ${item.actor.role}` : ""}
+                        {vendorName ? ` · ${vendorName}` : ""}
+                        {item.order_number ? ` · Order ${item.order_number}` : ""}
+                      </p>
+                      {(oldValue || newValue) && (
+                        <p>
+                          {oldValue && `From ${oldValue}`}
+                          {oldValue && newValue ? " → " : ""}
+                          {newValue && `To ${newValue}`}
+                        </p>
+                      )}
+                      <div className="avn-notification-date">
+                        <Clock size={13} />
+                        <span>{formatDate(item.created_at)}</span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
     </section>
   );
