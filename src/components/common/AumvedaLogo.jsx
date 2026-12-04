@@ -15,13 +15,15 @@ export default function AumvedaLogo({
     branding,
   } = useBranding();
 
-  const [imageFailed, setImageFailed] =
-    useState(false);
-
+  const [failedLogoUrl, setFailedLogoUrl] =
+    useState(null);
+  const logoUrl = branding.logo_url
+    ? `${branding.logo_url}${branding.logo_url.includes("?") ? "&" : "?"}v=${branding.branding_version || 1}`
+    : "";
 
   if (
-    !branding.logo_url ||
-    imageFailed
+    !logoUrl ||
+    failedLogoUrl === logoUrl
   ) {
     return (
       <span
@@ -44,7 +46,7 @@ export default function AumvedaLogo({
 
   return (
     <img
-      src={branding.logo_url}
+      src={logoUrl}
       alt={
         alt ||
         branding.site_name ||
@@ -52,7 +54,7 @@ export default function AumvedaLogo({
       }
       className={className}
       onError={() =>
-        setImageFailed(true)
+        setFailedLogoUrl(logoUrl)
       }
     />
   );

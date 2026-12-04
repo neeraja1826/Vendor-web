@@ -34,6 +34,8 @@ const PayoutDetailPage = lazy(() => import("./pages/PayoutDetailPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const TeamPage = lazy(() => import("./pages/TeamPage"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 /* ============================================================
    DEFAULT LANDING PAGE
@@ -332,6 +334,20 @@ export default function App() {
           <Route
             path="/notifications"
             element={<NotificationsPage />}
+          />
+
+          {/* ABOUT US */}
+
+          <Route
+            path="/about"
+            element={<AboutPage />}
+          />
+
+          {/* CONTACT US */}
+
+          <Route
+            path="/contact"
+            element={<ContactPage />}
           />
 
           {/* NO ACCESS PAGE */}

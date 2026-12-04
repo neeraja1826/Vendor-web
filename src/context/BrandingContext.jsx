@@ -85,6 +85,14 @@ export function BrandingProvider({ children }) {
 
 
   function updateFavicon(url) {
+    if (
+      document.querySelector(
+        "link[rel='icon'][media]"
+      )
+    ) {
+      return;
+    }
+
     let favicon =
       document.querySelector(
         "link[rel='icon']"

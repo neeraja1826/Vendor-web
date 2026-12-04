@@ -15,7 +15,9 @@ import {
   LogOut,
   ChevronRight,
   CircleCheck,
+  Info,
   Leaf,
+  LifeBuoy,
 } from "lucide-react";
 
 import {
@@ -107,6 +109,18 @@ const businessNavigation = [
     path: "/profile",
     pageKey: "profile",
     icon: Store,
+  },
+  {
+    label: "About Us",
+    path: "/about",
+    pageKey: null,
+    icon: Info,
+  },
+  {
+    label: "Contact Us",
+    path: "/contact",
+    pageKey: null,
+    icon: LifeBuoy,
   },
 ];
 
@@ -226,7 +240,7 @@ export default function Sidebar() {
   const visibleBusinessNavigation =
     permissionsReady
       ? businessNavigation.filter(
-          (item) => canAccess(item.pageKey)
+          (item) => !item.pageKey || canAccess(item.pageKey)
         )
       : [];
 
