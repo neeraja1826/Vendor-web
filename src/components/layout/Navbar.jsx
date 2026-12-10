@@ -41,6 +41,7 @@ import { useAuth } from "../../context/AuthContext";
 
 import notificationApi, {
   NOTIFICATION_CHANGE_EVENT,
+  registerVendorWebPushSubscription,
 } from "../../services/notificationApi";
 
 // ============================================================
@@ -792,6 +793,17 @@ export default function Navbar() {
     }
   }
 
+  function navigateToNotifications() {
+    void registerVendorWebPushSubscription().catch((error) => {
+      console.error(
+        "Unable to register browser notifications:",
+        error?.message || error
+      );
+    });
+
+    navigateTo("/notifications");
+  }
+
   // ==========================================================
   // AUTOMATIC NOTIFICATION POLLING
   // ==========================================================
@@ -1374,9 +1386,7 @@ export default function Navbar() {
                 : "Notifications"
             }
             disabled={!notificationsAvailable}
-            onClick={() =>
-              navigateTo("/notifications")
-            }
+            onClick={navigateToNotifications}
           >
 
             <Bell
@@ -1556,9 +1566,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     role="menuitem"
-                    onClick={() =>
-                      navigateTo("/notifications")
-                    }
+                    onClick={navigateToNotifications}
                   >
                     <Bell size={17} />
                     Notifications

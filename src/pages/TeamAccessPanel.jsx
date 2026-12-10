@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 
 import { teamManagementApi } from "../services/teamManagementApi";
+import { getPasswordPolicyError } from "../passwordPolicy";
 
 import "./TeamAccessPanel.css";
 
@@ -1187,8 +1188,7 @@ export default function TeamAccessPanel({
   // JavaScript string normalization uses
   // .split(...).join(" "), not Python " ".join().
   //
-  // No fixed application password length.
-  // Supabase Auth may enforce its own policy.
+  // Password requirements are checked before submission.
   // ==========================================================
 
   async function submitEmployee(event) {
@@ -1273,11 +1273,6 @@ export default function TeamAccessPanel({
     // --------------------------------------------------------
     // 7. VALIDATE PASSWORD
     //
-    // Any nonempty application-level length
-    // is accepted.
-    // Supabase may reject weak passwords.
-    // --------------------------------------------------------
-
     if (
       typeof password !== "string" ||
       password.length === 0
@@ -1286,6 +1281,14 @@ export default function TeamAccessPanel({
         "Employee password is required."
       );
 
+      return;
+    }
+
+    const passwordPolicyError =
+      getPasswordPolicyError(password);
+
+    if (passwordPolicyError) {
+      setError(passwordPolicyError);
       return;
     }
 
@@ -2051,11 +2054,10 @@ export default function TeamAccessPanel({
             </label>
 
             <p className="ata-hint">
-              Choose an employee password.
+              Use at least 8 characters,
+              including an uppercase letter,
+              a number, and a special character.
               Changing it after login is optional.
-              A strong password is recommended.
-              Supabase Auth may enforce its own
-              password policy.
             </p>
 
             {/* ASSIGN CUSTOM ROLES */}

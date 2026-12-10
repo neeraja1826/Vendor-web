@@ -15,6 +15,7 @@ import {
 import {
   employeePasswordApi,
 } from "../../services/employeePasswordApi";
+import { getPasswordPolicyError } from "../../passwordPolicy";
 
 /**
  * AUMVEDA Employee Password Reset Modal
@@ -100,6 +101,14 @@ export default function EmployeePasswordResetModal({
       !canSubmit ||
       !member?.user_id
     ) {
+      return;
+    }
+
+    const passwordPolicyError =
+      getPasswordPolicyError(password);
+
+    if (passwordPolicyError) {
+      setError(passwordPolicyError);
       return;
     }
 
@@ -396,8 +405,9 @@ export default function EmployeePasswordResetModal({
                 in Supabase Auth. The employee's
                 existing roles, permissions and
                 membership status will not change.
-                Supabase applies the configured
-                password policy.
+                Use at least 8 characters,
+                including an uppercase letter,
+                a number, and a special character.
               </p>
             </div>
 
